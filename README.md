@@ -139,10 +139,7 @@ Part A 得到的整體追蹤效率 η 以**固定乘數**套用到光電功率�
 
 ## 6. 如何重現
 
-```bash
-pip install numpy matplotlib
-python3 microgrid_mppt_sim.py    
-```
+本專題全部程式都在 `microgrid_mppt_colab.ipynb`，所有隨機種子已固定，重跑會得到相同的數字。
 
 | 檔案 | 說明 |
 | --- | --- |
