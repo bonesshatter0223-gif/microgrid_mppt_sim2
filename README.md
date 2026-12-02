@@ -42,7 +42,7 @@ IncCond 的容許值只依**無雜訊**情形選定，未針對雜訊情形調�
 - 照度剖面 20 s，包含 1000→300 W/m² 的緩降、300→800 的急升與 500→900 的快速回升（`fig2_tracking_timeseries.png`）。
 - 每種「演算法 × 雜訊」重複 50 個隨機種子。
 - 指標：**追蹤效率 η = 實際（無雜訊真值）輸出能量 ÷ 理想最大功率能量**。
-![圖2：三種 MPPT 的功率追蹤時間序列](results/fig2_tracking_timeseries.png)
+![圖2：三種 MPPT 的功率追蹤時間序列](fig2_tracking_timeseries.png)
 
 ### 2.5 微電網功率調度（Part B）
 4 kWp 光電（20 片）+ 5 kWh 電池（SOC 10–90 %、最大 2 kW、單向效率 0.96）+ 市電併聯；
@@ -70,8 +70,8 @@ Part A 得到的整體追蹤效率 η 以**固定乘數**套用到光電功率�
 | 2 | 94.94 | 97.94 | 62.17 |
 | 5 | 89.53 | 95.40 | 25.05 |
 
-完整數據含標準差見 `results/results.json`，曲線見 `fig3_efficiency_vs_noise.png`。
-![圖3：追蹤效率與量測雜訊](results/fig3_efficiency_vs_noise.png)
+完整數據含標準差見 `results.json`，曲線見 `fig3_efficiency_vs_noise.png`。
+![圖3：追蹤效率與量測雜訊](fig3_efficiency_vs_noise.png)
 
 1. 無雜訊時三種方法都在 99 % 左右，差異來自照度變化時的追蹤延遲。
 2. 雜訊 ≥ 1 % 時，P&O 的效率開始下降；在 1000 W/m² 的穩態區段，雜訊 2 % 時 η 只剩 89.7 %，原因是雜訊使「功率是否上升」的判斷常常反向。
@@ -79,7 +79,7 @@ Part A 得到的整體追蹤效率 η 以**固定乘數**套用到光電功率�
 4. 本實作的 IncCond 對雜訊最敏感：相鄰兩次取樣的 dV 本身比擾動步階（約 0.24 V）小得多，差分斜率的正負號近乎隨機，占空比像隨機漫步，效率大幅崩潰。
 
 ### 3.2 微電網層級影響（單日模擬）
-![圖4：24 小時微電網調度與電池 SOC](results/fig4_dispatch.png)
+![圖4：24 小時微電網調度與電池 SOC](fig4_dispatch.png)
 
 | 情境 | 光電發電 (kWh) | 購電 (kWh) | 回售 (kWh) | 自給率 |
 | --- | --- | --- | --- | --- |
@@ -115,8 +115,8 @@ Part A 得到的整體追蹤效率 η 以**固定乘數**套用到光電功率�
 2. 過取樣平均只改善 MPPT 判斷，對匯流排電壓與電池電流漣波幾乎沒有幫助，因為迴路使用的是每個更新週期的即時量測。要降低這部分漣波，需要濾波、降低迴路頻寬或改善量測前端，這是頻寬與雜訊抑制之間的取捨。
 3. 漣波隨雜訊幾乎成正比增加：雜訊 3 % 時，電池電流標準差約 0.64 A，相對於 1000 W/m² 穩態時的充電電流約 1 A 並不小，可能增加電池的電流應力。
 4. 無雜訊時，負載由 150 W 升到 450 W，匯流排電壓暫降 3.35 V（7.0 %）後由電池迴路拉回（`fig5_dynamic_waveforms.png`）。照度驟降時，PV 電壓也會因輸入電容與電流命令暫降後恢復，屬此控制結構的瞬態現象。
-![圖5：動態模型波形](results/fig5_dynamic_waveforms.png)
-![圖6：雜訊對效率、匯流排電壓與電池電流漣波的影響](results/fig6_noise_paths.png)
+![圖5：動態模型波形](fig5_dynamic_waveforms.png)
+![圖6：雜訊對效率、匯流排電壓與電池電流漣波的影響](fig6_noise_paths.png)
 
 ## 4. 限制
 
@@ -141,16 +141,16 @@ Part A 得到的整體追蹤效率 η 以**固定乘數**套用到光電功率�
 
 ```bash
 pip install numpy matplotlib
-python3 microgrid_mppt_sim.py     # 結果輸出到 results/
+python3 microgrid_mppt_sim.py    
 ```
 
 | 檔案 | 說明 |
 | --- | --- |
-| `results/results.json` | 全部數值結果 |
-| `results/fig1_pv_curves.png` | PV 的 I–V、P–V 曲線 |
-| `results/fig2_tracking_timeseries.png` | 三種 MPPT 的功率追蹤時間序列 |
-| `results/fig3_efficiency_vs_noise.png` | 追蹤效率對雜訊的關係 |
-| `results/fig4_dispatch.png` | 24 小時微電網調度與電池 SOC |
-| `results/fig5_dynamic_waveforms.png` | 動態模型：PV 電壓、PV 功率、匯流排電壓與電池電流波形 |
-| `results/fig6_noise_paths.png` | 雜訊對效率、匯流排電壓漣波與電池電流漣波的影響 |
+| `results.json` | 全部數值結果 |
+| `fig1_pv_curves.png` | PV 的 I–V、P–V 曲線 |
+| `fig2_tracking_timeseries.png` | 三種 MPPT 的功率追蹤時間序列 |
+| `fig3_efficiency_vs_noise.png` | 追蹤效率對雜訊的關係 |
+| `fig4_dispatch.png` | 24 小時微電網調度與電池 SOC |
+| `fig5_dynamic_waveforms.png` | 動態模型：PV 電壓、PV 功率、匯流排電壓與電池電流波形 |
+| `fig6_noise_paths.png` | 雜訊對效率、匯流排電壓漣波與電池電流漣波的影響 |
 | `microgrid_mppt_colab.ipynb` | Colab 筆記本 |
