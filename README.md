@@ -140,7 +140,6 @@ python3 microgrid_mppt_sim.py     # 結果輸出到 results/
 
 | 檔案 | 說明 |
 | --- | --- |
-| `microgrid_mppt_sim.py` | 模擬程式（所有隨機種子固定） |
 | `results/results.json` | 全部數值結果 |
 | `results/fig1_pv_curves.png` | PV 的 I–V、P–V 曲線 |
 | `results/fig2_tracking_timeseries.png` | 三種 MPPT 的功率追蹤時間序列 |
