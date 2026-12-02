@@ -22,7 +22,7 @@
 ### 2.1 光電模型
 單二極體五參數模型，採用 Kyocera KC200GT 型錄參數（54 片串聯、Isc = 8.21 A、Voc = 32.9 V），
 25 °C 固定，牛頓法求解 I–V。模型在 STC 下的最大功率為 200.2 W，與型錄 200 W 相符（`fig1_pv_curves.png`）。
-![圖1：PV 的 I-V 與 P-V 曲線](results/fig1_pv_curves.png)
+![圖1：PV 的 I-V 與 P-V 曲線](fig1_pv_curves.png)
 
 ### 2.2 Boost 轉換器（準穩態平均模型）
 光電板經 boost 轉換器接到 48 V 直流匯流排（由電池端穩壓）。因 MPPT 控制週期（20 ms）遠大於轉換器與輸入電容的穩定時間，
